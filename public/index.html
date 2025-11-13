@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DeepChat - Your Smart Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1 class="heading">🧠 DeepChat - Your Smart Assistant</h1>
+    </header>
+
+    <section id="chat-box" class="chat-box" aria-label="Chat messages area">
+      <!-- Messages will be dynamically inserted here -->
+    </section>
+
+    <form class="input-area" onsubmit="return false;">
+      <input 
+        type="text" 
+        id="messageInput" 
+        placeholder="Type your message..." 
+        aria-label="Type your message"
+        autocomplete="off"
+      />
+      <button id="sendBtn" type="button">Send</button>
+    </form>
+  </main>
+
+  <script src="client.js"></script>
+</body>
+</html>

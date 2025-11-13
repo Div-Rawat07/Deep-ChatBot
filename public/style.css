@@ -1,0 +1,159 @@
+/* Base Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #3f83e9, #1e3c72);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #222;
+}
+
+/* Chat Container */
+.container {
+  width: 100%;
+  max-width: 500px;
+  background: #ebffd7;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Heading */
+.heading {
+  text-align: center;
+  color: #2c2c2c;
+  font-family: "Caveat", cursive;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+/* Chat Box */
+.chat-box {
+  flex: 1;
+  height: 330px;
+  overflow-y: auto;
+  border: 1px solid #dcdcdc;
+  border-radius: 10px;
+  padding: 12px;
+  background: #ffffff;
+  scroll-behavior: smooth;
+}
+
+/* Message Bubble */
+.message {
+  background: #e6f3ff;
+  color: #000;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Input Area */
+.input-area {
+  display: flex;
+  gap: 12px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+  border-color: #3f83e9;
+}
+
+/* Send Button */
+button {
+  background: #0b3fec;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #0742a4;
+}
+
+/* Scrollbar (Optional Styling) */
+.chat-box::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-box::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+/* Optional: Dark Mode Theme */
+/* 
+body {
+  background: #121212;
+  color: #fff;
+}
+.container {
+  background: #1e1e1e;
+}
+.chat-box {
+  background: #2c2c2c;
+}
+.message {
+  background: #394b5a;
+  color: #fff;
+}
+input[type="text"] {
+  background: #3b3b3b;
+  color: white;
+  border: 1px solid #555;
+}
+ */
+/* User (Right Side) */
+.user-message {
+  background: #cde7ff;
+  align-self: flex-end;
+  border-top-right-radius: 0;
+  margin-left: auto;
+  text-align: right;
+}
+
+/* Bot (Left Side) */
+.bot-message {
+  background: #f1f1f1;
+  align-self: flex-start;
+  border-top-left-radius: 0;
+  margin-right: auto;
+  text-align: left;
+}
+
+/* Flex layout inside chat-box */
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 330px;
+  overflow-y: auto;
+  border: 1px solid #dcdcdc;
+  border-radius: 10px;
+  padding: 12px;
+  background: #ffffff;
+  scroll-behavior: smooth;
+}
