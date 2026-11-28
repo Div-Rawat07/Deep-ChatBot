@@ -4,7 +4,7 @@ DeepChatBot is a real-time chatbot application that combines a premium, animated
 
 You type in the browser, the message travels over a WebSocket to Node.js, and a compiled C++ program decides what to reply. The answer comes back and appears in the chat instantly.
 
-![DeepChatBot hero](docs/screenshots/hero.png)
+![DeepChatBot hero](DeepChatBot-UI/hero.png)
 
 ---
 
@@ -12,28 +12,28 @@ You type in the browser, the message travels over a WebSocket to Node.js, and a 
 
 **Interface**
 
-- Dark, futuristic glassmorphism design with purple, blue and cyan accents
-- Animated hero section with floating particles, gradient orbs and glowing lines
-- Mouse and scroll parallax, plus a soft cursor-following glow
-- Chat with an animated avatar, online/offline status, typing indicator, typewriter replies and message timestamps
-- Clickable suggested prompts and Enter-to-send
-- Live "How it works" pipeline that lights up step by step when you send a message
-- Live round-trip time shown in the hero after every reply
-- Scroll-reveal animations (Intersection Observer), hover effects and smooth scrolling
-- Fully responsive: desktop, laptop, tablet and mobile
-- Respects the system "reduce motion" setting
-- Works offline: no CDN, fonts or frameworks, just vanilla HTML, CSS and JavaScript
+- Dark, futuristic glassmorphism design with purple, blue and cyan accents.
+- Animated hero section with floating particles, gradient orbs and glowing lines.
+- Mouse and scroll parallax, plus a soft cursor-following glow.
+- Chat with an animated avatar, online/offline status, typing indicator, typewriter replies and message timestamps.
+- Clickable suggested prompts and Enter-to-send.
+- Live "How it works" pipeline that lights up step by step when you send a message.
+- Live round-trip time shown in the hero after every reply.
+- Scroll-reveal animations, hover effects and smooth scrolling.
+- Fully responsive across desktop, laptop, tablet and mobile.
+- Respects the system reduced-motion setting.
+- Works offline without CDNs, external fonts or frameworks.
 
-**Chatbot engine (C++)**
+**Chatbot Engine (C++)**
 
-- About 100 topics with whole-word matching, so "hi" no longer fires inside words like "something"
-- Real time, date, day and year from the machine running the server
-- Simple maths: `12 times 7`, `100 / 8`, `25 + 17`
-- Jokes, fun facts, riddles, quotes, coin flips and dice rolls (answers are randomised)
-- Programming chat: C++, JavaScript, Python, Java, HTML/CSS, WebSockets, algorithms, Git, debugging, AI
-- Friendly small talk: greetings (including Hindi), feelings, thanks, goodbyes, movies, music, food, sports and study tips
+- About 100 topics with whole-word matching.
+- Real-time date, time, day and year.
+- Simple mathematical calculations.
+- Jokes, fun facts, riddles, quotes, coin flips and dice rolls.
+- Programming conversations covering C++, JavaScript, Python, Java, HTML/CSS, WebSockets, algorithms, Git, debugging and AI.
+- Friendly small talk, greetings (including Hindi), feelings, thanks, goodbyes, movies, music, food, sports and study tips.
 
-![DeepChatBot chat](docs/screenshots/chat.png)
+![DeepChatBot chat](DeepChatBot-UI/chat.png)
 
 ---
 
@@ -43,18 +43,20 @@ You type in the browser, the message travels over a WebSocket to Node.js, and a 
 DeepChatBot/
 │
 ├── public/
-│   ├── index.html       # Page structure: hero, chat, features, how it works, about, footer
-│   ├── style.css        # Design system, animations and responsive layout
-│   └── client.js        # WebSocket client, chat logic, particles, parallax, scroll effects
+│   ├── index.html
+│   ├── style.css
+│   └── client.js
 │
-├── docs/
-│   └── screenshots/     # Images used in this README
+├── DeepChatBot-UI/
+│   ├── hero.png
+│   ├── chat.png
+│   ├── how-it-works.png
+│   └── mobile-chat.png
 │
-├── handler.cpp          # C++ chatbot logic (rule table + dynamic answers)
-├── handler.exe          # Compiled C++ executable (you build this)
-│
-├── server.js            # Node.js + Express + WebSocket server
-├── package.json         # Node.js dependencies
+├── handler.cpp
+├── handler.exe
+├── server.js
+├── package.json
 ├── package-lock.json
 ├── .gitignore
 └── README.md
@@ -64,24 +66,24 @@ DeepChatBot/
 
 ## 🚀 How It Works
 
-1. The user enters a message in the web interface (`index.html`).
-2. `client.js` sends it to the Node.js server through a WebSocket as JSON: `{ "type": "message", "message": "..." }`.
-3. `server.js` receives the message and runs the C++ executable (`handler.exe`) with the text as its argument.
-4. The C++ program matches the message against its rules and prints a reply.
-5. The server sends the reply back as JSON: `{ "type": "response", "message": "..." }`.
-6. The reply appears in the chat window in real time.
+1. User enters a message in `index.html`.
+2. `client.js` sends it to the Node.js server through WebSocket.
+3. `server.js` executes the C++ chatbot (`handler.exe`).
+4. C++ processes the message and generates a response.
+5. Node.js sends the response back through WebSocket.
+6. The frontend displays the response instantly.
 
-![How it works](docs/screenshots/how-it-works.png)
+![How it works](DeepChatBot-UI/how-it-works.png)
 
 ---
 
 ## 🛠 Technologies Used
 
-- **Frontend:** HTML5, CSS3, vanilla JavaScript (Canvas, Intersection Observer, CSS animations)
-- **Backend:** Node.js, Express, `ws`
-- **Communication:** WebSocket
-- **Logic Engine:** C++17
-- **Compiler:** GCC (MinGW on Windows)
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript.
+- **Backend:** Node.js, Express, `ws`.
+- **Communication:** WebSocket.
+- **Logic Engine:** C++17.
+- **Compiler:** GCC (MinGW on Windows).
 
 ---
 
@@ -89,22 +91,15 @@ DeepChatBot/
 
 ### Prerequisites
 
-Make sure you have installed:
+- Node.js and npm.
+- GCC Compiler (MinGW).
+- Visual Studio Code (recommended).
 
-- Node.js and npm
-- GCC Compiler (MinGW)
-- Visual Studio Code (Recommended)
-
-### Step 1: Clone the Repository
+### Step 1: Clone Repository
 
 ```bash
-git clone https://github.com/Div-Rawat07/DeepChatBot.git
-```
-
-Navigate into the project directory:
-
-```bash
-cd DeepChatBot
+git clone https://github.com/Div-Rawat07/Deep-Chat-Bot.git
+cd Deep-Chat-Bot
 ```
 
 ### Step 2: Install Dependencies
@@ -113,64 +108,50 @@ cd DeepChatBot
 npm install
 ```
 
-### Step 3: Compile the C++ Backend
-
-Open the terminal in the project root directory and run:
+### Step 3: Compile C++ Backend
 
 ```bash
 g++ -std=c++17 handler.cpp -o handler.exe
 ```
 
-This generates the executable `handler.exe`, which is used by the Node.js server.
+Test the executable:
 
-Check it on its own before starting the server:
-
-```bash
-./handler.exe "12 times 7"
+```powershell
+.\handler.exe "12 times 7"
 ```
 
-It should print `12 times 7 = 84 🧮` (use `.\handler.exe` in PowerShell).
-
-### Step 4: Start the WebSocket Server
+### Step 4: Start Node.js Server
 
 ```bash
 node server.js
 ```
 
-The server starts on:
+### Step 5: Open the Chatbot
 
-```text
-http://localhost:3001
-ws://localhost:3001
-```
-
-### Step 5: Open the Frontend
-
-Open this address in your browser:
+Visit:
 
 ```text
 http://localhost:3001
 ```
 
-The Node.js server also serves the `public/` folder, so this is the simplest way. Opening `public/index.html` directly or using the VS Code Live Server extension also works: the page connects to `ws://localhost:3001` automatically.
-
-**Important:** Keep the Node.js server running while using the chatbot.
+Keep the Node.js server running while using the chatbot.
 
 ---
 
 ## 💬 What to Ask
 
 | Topic | Try asking |
-| --- | --- |
-| About the bot | `Who are you?` · `What's your name?` · `Who made you?` · `What can you do?` |
-| Live answers | `What time is it?` · `What's the date?` · `12 times 7` · `100 / 8` |
-| Fun | `Tell me a joke` · `Tell me something interesting` · `Give me a riddle` · `Motivate me` · `Flip a coin` |
-| Tech | `Tell me about C++` · `What is a WebSocket?` · `Help me with programming` · `What is AI?` |
-| Chat | `How are you?` · `Good morning` · `Namaste` · `Thanks` · `Bye` |
+|---|---|
+| About the bot | Who are you? · What's your name? · Who made you? |
+| Live answers | What time is it? · What's the date? |
+| Maths | 12 times 7 · 100 / 8 · 25 + 17 |
+| Fun | Tell me a joke · Give me a riddle · Flip a coin |
+| Technology | Tell me about C++ · What is a WebSocket? · What is AI? |
+| Chat | How are you? · Namaste · Thanks · Bye |
 
 The bot matches keywords rather than understanding full sentences, so short phrases work best.
 
-### Sample conversation
+### Sample Conversation
 
 **User:** Hello
 
@@ -186,66 +167,18 @@ The bot matches keywords rather than understanding full sentences, so short phra
 
 ---
 
-## 🧩 Adding New Replies
-
-All the bot's knowledge is in the rule table inside `handler.cpp`. Each rule is a list of keywords and a list of possible replies:
-
-```cpp
-{{"pizza", "burger"},
- {"I run on electricity, but pizza sounds great 🍕",
-  "Food break? Good idea!"}, NONE},
-```
-
-- Rules are checked from top to bottom and the first match wins, so put specific topics above generic ones.
-- A keyword matches whole words only. End it with `*` to match word beginnings (`program*` matches "programming").
-- Add several replies to a rule and one is picked at random each time.
-- After editing, rebuild with `g++ -std=c++17 handler.cpp -o handler.exe`. You do not need to restart the server.
-
----
-
-## 📎 Important Notes
-
-- Compile the C++ program before starting the Node.js server, and again after every change to `handler.cpp`.
-- Keep `handler.exe` in the same directory as `server.js`.
-- The WebSocket server uses port `3001` by default.
-- If your server runs on a different address, set it before loading `client.js`, for example: `<script>window.DEEPCHAT_WS_URL = "ws://localhost:4000";</script>`.
-- Run `npm install` before the first execution.
-- The application can operate offline after installing all required dependencies.
-- The page reconnects automatically if the server restarts.
-
----
-
-## ▶️ Quick Start (Windows)
-
-After the initial installation, use these commands whenever you want to run the project:
-
-**Terminal 1 — Compile C++ (only when code changes):**
-
-```powershell
-g++ -std=c++17 handler.cpp -o handler.exe
-```
-
-**Terminal 2 — Start Node.js server:**
-
-```powershell
-node server.js
-```
-
-Then open `http://localhost:3001` in your browser.
-
----
-
 ## 📱 Mobile View
 
-![Mobile chat](docs/screenshots/mobile-chat.png)
+![DeepChatBot Mobile View](DeepChatBot-UI/mobile-chat.png)
 
 ---
 
-## 🔮 Ideas for Improvement
+## 🔮 Future Improvements
 
-- Pass the message to the C++ program with `execFile` instead of `exec`, so special characters in a message can never reach the shell.
-- Keep short-term conversation memory so the bot can follow up on earlier messages.
-- Move the rule table into a data file so replies can be edited without recompiling.
+- Short-term conversation memory.
+- Safer process execution using `execFile`.
+- External data-driven response rules.
+- Expanded chatbot capabilities.
 
 ---
 
