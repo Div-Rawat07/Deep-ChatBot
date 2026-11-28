@@ -2,31 +2,278 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DeepChat - Your Smart Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeepChatBot – Real-Time Smart Assistant</title>
+  <meta name="description" content="DeepChatBot is a real-time chatbot powered by a C++ logic engine, a Node.js WebSocket server and a modern web interface." />
+  <meta name="theme-color" content="#07070d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ccircle cx='11.500' cy='15' r='2.200' fill='%2307070d'/%3E%3Ccircle cx='20.500' cy='15' r='2.200' fill='%2307070d'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="container">
-    <header>
-      <h1 class="heading">🧠 DeepChat - Your Smart Assistant</h1>
-    </header>
 
-    <section id="chat-box" class="chat-box" aria-label="Chat messages area">
-      <!-- Messages will be dynamically inserted here -->
+  <!-- Shared SVG sprite (icons + gradient) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="grad-brand" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8b5cf6" />
+        <stop offset="0.55" stop-color="#3b82f6" />
+        <stop offset="1" stop-color="#22d3ee" />
+      </linearGradient>
+      <symbol id="i-logo" viewBox="0 0 32 32">
+        <rect width="32" height="32" rx="9" fill="url(#grad-brand)" />
+        <circle cx="11.500" cy="15" r="2.200" fill="#07070d" />
+        <circle cx="20.500" cy="15" r="2.200" fill="#07070d" />
+        <path d="M11 21.500c1.600 1.300 3.200 1.900 5 1.900s3.400-.6 5-1.900" fill="none" stroke="#07070d" stroke-width="1.800" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-4.500 16-3.700-6.300L4 12Zm7.800 1.700L20 4" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14m-6-5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" /></symbol>
+      <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.800" /><path d="M10 3v4m4-4v4M10 17v4m4-4v4M3 10h4m-4 4h4m10-4h4m-4 4h4" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" /></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-12 0V8Zm6 9v4" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0M12 16l4-5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /><circle cx="12" cy="16" r="1.300" fill="currentColor" /></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.800" /><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="i-browser" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.800" /><path d="M3 9h18" fill="none" stroke="currentColor" stroke-width="1.800" /></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.800" /><rect x="4" y="14" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.800" /><path d="M8 7h.01M8 17h.01" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" /></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-5 4 5 4m8-8 5 4-5 4m-3-10-2 12" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6l-5 4v-4a3 3 0 0 1-2-3V6Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" /></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.200 19.500c.5.100.7-.2.7-.5v-1.800c-2.800.6-3.400-1.200-3.400-1.200-.5-1.200-1.100-1.500-1.100-1.500-.9-.6.100-.6.100-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.400 1.100 3 .8.100-.7.400-1.100.6-1.400-2.200-.3-4.600-1.100-4.600-5 0-1.100.4-2 1-2.700-.1-.3-.4-1.300.1-2.700 0 0 .8-.3 2.800 1a9.600 9.600 0 0 1 5 0c1.900-1.300 2.800-1 2.800-1 .5 1.400.2 2.400.1 2.700.6.700 1 1.600 1 2.700 0 3.900-2.400 4.700-4.600 5 .4.300.7.900.7 1.800v2.700c0 .3.200.6.700.5A10 10 0 0 0 12 2Z" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    </defs>
+  </svg>
+
+  <!-- Ambient background layers -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__grid"></div>
+    <div class="orb orb--purple" data-depth="0.5"></div>
+    <div class="orb orb--blue" data-depth="0.8"></div>
+    <div class="orb orb--cyan" data-depth="0.35"></div>
+    <span class="bg__line bg__line--a"></span>
+    <span class="bg__line bg__line--b"></span>
+    <span class="bg__line bg__line--c"></span>
+    <canvas id="particles"></canvas>
+  </div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="DeepChatBot home">
+      <svg class="brand__logo" aria-hidden="true"><use href="#i-logo" /></svg>
+      <span class="brand__name">DeepChatBot</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#chat">Chat</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="status-pill" id="nav-status" data-state="connecting" role="status">
+      <span class="dot"></span><span data-conn-label>Connecting</span>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="float-chip float-chip--left" data-depth="0.9" aria-hidden="true">
+        <span class="chip__row"><span class="dot" data-conn-dot></span><span data-conn-label>Connecting</span></span>
+        <span class="chip__mono" data-ws-url>ws://localhost:3001</span>
+      </div>
+      <div class="float-chip float-chip--right" data-depth="0.6" aria-hidden="true">
+        <span class="chip__row"><svg class="icon"><use href="#i-code" /></svg>handler.exe</span>
+        <span class="chip__mono">"hello" &rarr; "Hello! How can I…"</span>
+      </div>
+      <div class="float-chip float-chip--bottom" data-depth="1.1" aria-hidden="true">
+        <span class="chip__row"><svg class="icon"><use href="#i-gauge" /></svg>Last round trip</span>
+        <span class="chip__mono"><b data-latency>–</b> ms</span>
+      </div>
+
+      <div class="hero__inner" data-depth="0.25">
+        <div class="hero__logo-wrap" data-reveal>
+          <svg class="hero__logo" aria-hidden="true"><use href="#i-logo" /></svg>
+          <span class="hero__logo-ring"></span>
+        </div>
+        <h1 class="hero__title gradient-text" id="hero-title">Meet Your Intelligent AI&nbsp;Companion.</h1>
+        <p class="hero__sub">
+          DeepChatBot answers you in real time. Your message travels over a WebSocket to a Node.js server,
+          where a C++ engine decides what to say back.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#chat" id="cta-start">
+            <span>Start Chatting</span>
+            <svg class="icon"><use href="#i-arrow" /></svg>
+          </a>
+          <a class="btn btn--ghost" href="#how">See how it works</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#chat" aria-label="Scroll to chat"><svg class="icon"><use href="#i-down" /></svg></a>
     </section>
 
-    <form class="input-area" onsubmit="return false;">
-      <input 
-        type="text" 
-        id="messageInput" 
-        placeholder="Type your message..." 
-        aria-label="Type your message"
-        autocomplete="off"
-      />
-      <button id="sendBtn" type="button">Send</button>
-    </form>
+    <!-- Chat -->
+    <section class="section chat-section" id="chat" aria-labelledby="chat-title">
+      <div class="section__head" data-reveal>
+        <h2 id="chat-title">Say hello to DeepBot</h2>
+        <p>Pick a prompt or type your own. Press Enter to send.</p>
+      </div>
+
+      <div class="chat glass" data-reveal>
+        <div class="chat__header">
+          <div class="avatar" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="24" fill="url(#grad-brand)" />
+              <rect x="10" y="14" width="28" height="20" rx="8" fill="#07070d" opacity=".88" />
+              <circle class="avatar__eye" cx="19" cy="24" r="3" fill="#22d3ee" />
+              <circle class="avatar__eye" cx="29" cy="24" r="3" fill="#22d3ee" />
+              <path d="M24 14V9" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+              <circle cx="24" cy="8" r="2" fill="#fff" />
+            </svg>
+            <span class="avatar__status" id="avatar-status" data-state="connecting"></span>
+          </div>
+          <div class="chat__title">
+            <strong>DeepBot</strong>
+            <span class="chat__state" id="chat-state"><span data-conn-label>Connecting</span></span>
+          </div>
+          <button class="icon-btn" id="clear-btn" type="button" aria-label="Clear conversation" title="Clear conversation">
+            <svg class="icon"><use href="#i-trash" /></svg>
+          </button>
+        </div>
+
+        <div class="chat__messages" id="chat-messages" role="log" aria-live="polite" aria-label="Conversation"></div>
+
+        <div class="typing" id="typing-indicator" hidden aria-label="DeepBot is typing">
+          <span></span><span></span><span></span>
+        </div>
+
+        <div class="suggestions" id="suggestions" aria-label="Suggested prompts">
+          <button type="button" class="chip-btn">Hello, who are you?</button>
+          <button type="button" class="chip-btn">What can you do?</button>
+          <button type="button" class="chip-btn">Tell me something interesting.</button>
+          <button type="button" class="chip-btn">Help me with programming.</button>
+        </div>
+
+        <form class="chat__form" id="chat-form" autocomplete="off">
+          <label class="sr-only" for="message-input">Your message</label>
+          <input id="message-input" type="text" placeholder="Type your message…" maxlength="300" enterkeyhint="send" />
+          <button id="send-btn" class="send-btn" type="submit" aria-label="Send message">
+            <svg class="icon"><use href="#i-send" /></svg>
+            <span>Send</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="section__head" data-reveal>
+        <h2 id="features-title">Built for speed, kept simple</h2>
+        <p>A small stack where every layer does one job well.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card card--wide" data-reveal data-spot>
+          <span class="card__icon"><svg class="icon"><use href="#i-bolt" /></svg></span>
+          <h3>Real-Time Communication</h3>
+          <p>Messages and replies move over one open connection, so there are no page reloads and no polling. Typing, sending and answering feel instant.</p>
+        </article>
+        <article class="card card--narrow" data-reveal data-spot>
+          <span class="card__icon"><svg class="icon"><use href="#i-chip" /></svg></span>
+          <h3>C++ Powered Logic Engine</h3>
+          <p>The replies come from a compiled C++ program, not from the browser.</p>
+        </article>
+        <article class="card card--narrow" data-reveal data-spot>
+          <span class="card__icon"><svg class="icon"><use href="#i-plug" /></svg></span>
+          <h3>WebSocket Integration</h3>
+          <p>One JSON message in, one JSON message out. Easy to read, easy to extend.</p>
+        </article>
+        <article class="card card--wide" data-reveal data-spot>
+          <span class="card__icon"><svg class="icon"><use href="#i-gauge" /></svg></span>
+          <h3>Fast Response Processing</h3>
+          <p>The native executable starts, matches your message and exits in a few milliseconds. The hero shows the real round-trip time of your last message.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="section__head" data-reveal>
+        <h2 id="how-title">What happens when you hit send</h2>
+        <p>Send a message above and watch the steps light up as it moves through the system.</p>
+      </div>
+
+      <ol class="flow" id="flow" data-reveal>
+        <li class="flow__step" data-step="1">
+          <span class="flow__node"><svg class="icon"><use href="#i-keyboard" /></svg></span>
+          <h3>You type a message</h3>
+          <p>Text goes into the chat box.</p>
+        </li>
+        <li class="flow__step" data-step="2">
+          <span class="flow__node"><svg class="icon"><use href="#i-browser" /></svg></span>
+          <h3>The page sends it</h3>
+          <p>JavaScript posts it over the WebSocket.</p>
+        </li>
+        <li class="flow__step" data-step="3">
+          <span class="flow__node"><svg class="icon"><use href="#i-server" /></svg></span>
+          <h3>Node.js receives it</h3>
+          <p>The server runs the C++ program with your text.</p>
+        </li>
+        <li class="flow__step" data-step="4">
+          <span class="flow__node"><svg class="icon"><use href="#i-code" /></svg></span>
+          <h3>C++ writes the reply</h3>
+          <p>handler.exe matches your words and prints an answer.</p>
+        </li>
+        <li class="flow__step" data-step="5">
+          <span class="flow__node"><svg class="icon"><use href="#i-message" /></svg></span>
+          <h3>The reply appears</h3>
+          <p>The answer is sent back and shown in the chat.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- About -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="about__copy" data-reveal>
+        <h2 id="about-title">Three technologies, one conversation</h2>
+        <p>
+          DeepChatBot combines a modern web front end, a Node.js WebSocket server and a C++ processing core.
+          The browser handles the experience, Node.js carries messages in real time, and C++ does the thinking.
+        </p>
+        <p>
+          It started as a computer science student project and shows how languages that rarely meet can work
+          together in a single product.
+        </p>
+      </div>
+      <div class="stack" data-reveal>
+        <div class="stack__layer glass">
+          <svg class="icon"><use href="#i-browser" /></svg>
+          <div><strong>Front end</strong><span>HTML, CSS and vanilla JavaScript</span></div>
+        </div>
+        <div class="stack__layer glass">
+          <svg class="icon"><use href="#i-server" /></svg>
+          <div><strong>Server</strong><span>Node.js, Express and ws</span></div>
+        </div>
+        <div class="stack__layer glass">
+          <svg class="icon"><use href="#i-chip" /></svg>
+          <div><strong>Logic engine</strong><span>C++ compiled with GCC</span></div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <svg class="brand__logo" aria-hidden="true"><use href="#i-logo" /></svg>
+      <div>
+        <strong>DeepChatBot</strong>
+        <span>Developed by Divyanshu Rawat (R7WAT)</span>
+      </div>
+    </div>
+    <a class="btn btn--ghost btn--sm" href="https://github.com/Div-Rawat07/DeepChatBot" target="_blank" rel="noopener noreferrer">
+      <svg class="icon"><use href="#i-github" /></svg><span>View on GitHub</span>
+    </a>
+    <small>&copy; <span id="year">2026</span> Divyanshu Rawat. All rights reserved.</small>
+  </footer>
 
   <script src="client.js"></script>
 </body>
